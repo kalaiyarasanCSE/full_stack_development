@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Task 6: Automated Logging using Triggers & Views | Aim: Display audit logs and DB views -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Audit Log Viewer</title>
+  <link rel="stylesheet" href="vtu26102_task_6_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Audit Log & Student Summary View</h2>
+    <h3>Student Summary (View)</h3>
+    <table id="summaryTable">
+      <thead><tr><th>Branch</th><th>Semester</th><th>Total Students</th></tr></thead>
+      <tbody id="summaryBody"></tbody>
+    </table>
+    <h3 style="margin-top:2rem">Audit Log (Triggers)</h3>
+    <table id="logTable">
+      <thead><tr><th>ID</th><th>Table</th><th>Action</th><th>Record ID</th><th>Changed By</th><th>Time</th></tr></thead>
+      <tbody id="logBody"></tbody>
+    </table>
+  </div>
+  <script src="vtu26102_task_6_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<!-- Task 7: Interactive Web Form with Events & Functions | Aim: Demonstrate JS events and DOM manipulation -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Interactive Web Form</title>
+  <link rel="stylesheet" href="vtu26102_task_7_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Interactive Form with Events</h2>
+    <form id="interactiveForm">
+      <input type="text" id="username" placeholder="Username" oninput="liveValidate(this)" required/>
+      <span id="usernameHint" class="hint"></span>
+
+      <input type="range" id="ageSlider" min="18" max="60" value="25" oninput="updateAge(this.value)"/>
+      <label>Age: <span id="ageDisplay">25</span></label>
+
+      <select id="course" onchange="showCourseInfo()">
+        <option value="">-- Select Course --</option>
+        <option value="CSE">Computer Science</option>
+        <option value="ECE">Electronics</option>
+        <option value="MECH">Mechanical</option>
+      </select>
+      <div id="courseInfo" class="info-box"></div>
+
+      <button type="button" onclick="submitForm()">Submit</button>
+      <button type="reset" onclick="resetForm()">Reset</button>
+    </form>
+    <div id="output"></div>
+  </div>
+  <script src="vtu26102_task_7_script.js"></script>
+</body>
+</html>

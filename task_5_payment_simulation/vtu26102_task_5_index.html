@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<!-- Task 5: Transaction-Based Payment Simulation | Aim: Simulate fund transfer with transactions -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Payment Simulation</title>
+  <link rel="stylesheet" href="vtu26102_task_5_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Payment Simulation</h2>
+    <form id="payForm">
+      <input type="number" id="fromAcc" placeholder="From Account ID" required/>
+      <input type="number" id="toAcc" placeholder="To Account ID" required/>
+      <input type="number" id="amount" placeholder="Amount (₹)" step="0.01" required/>
+      <button type="submit">Transfer</button>
+    </form>
+    <div id="result"></div>
+  </div>
+  <script src="vtu26102_task_5_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# Task 24: Vibe Coding Cloud Feature | Aim: AWS SAM template for serverless deployment
+
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: VTU Lab Task 24 - Student Analytics Serverless App
+
+Globals:
+  Function:
+    Timeout: 30
+    Runtime: java17
+    MemorySize: 512
+    Environment:
+      Variables:
+        TABLE_NAME: !Ref StudentTable
+
+Resources:
+  # DynamoDB Table
+  StudentTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      TableName: vtu-students
+      BillingMode: PAY_PER_REQUEST
+      AttributeDefinitions:
+        - AttributeName: usn
+          AttributeType: S
+      KeySchema:
+        - AttributeName: usn
+          KeyType: HASH
+
+  # Lambda: Get all students
+  GetStudentsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.vtu26102.task24.GetStudentsHandler::handleRequest
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref StudentTable
+      Events:
+        GetStudents:
+          Type: Api
+          Properties:
+            Path: /students
+            Method: get
+
+  # Lambda: Analytics with AI summary
+  AnalyticsFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      Handler: com.vtu26102.task24.AnalyticsHandler::handleRequest
+      Policies:
+        - DynamoDBReadPolicy:
+            TableName: !Ref StudentTable
+      Events:
+        Analytics:
+          Type: Api
+          Properties:
+            Path: /analytics
+            Method: get
+
+Outputs:
+  ApiEndpoint:
+    Description: API Gateway endpoint URL
+    Value: !Sub "https://${ServerlessRestApi}.execute-api.${AWS::Region}.amazonaws.com/Prod/"

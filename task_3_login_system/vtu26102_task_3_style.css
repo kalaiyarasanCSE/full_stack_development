@@ -1,0 +1,12 @@
+/* Task 3: Login System with Validation | Aim: Style login form with error states */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: Arial, sans-serif; background: #1a1a2e; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
+.container { background: #fff; padding: 2rem; border-radius: 8px; width: 360px; }
+h2 { text-align: center; margin-bottom: 1.5rem; color: #333; }
+.field { margin-bottom: 1rem; }
+input { width: 100%; padding: 0.75rem; border: 1px solid #ccc; border-radius: 4px; font-size: 14px; }
+input.invalid { border-color: red; }
+.error { color: red; font-size: 12px; }
+button { width: 100%; padding: 0.75rem; background: #e94560; color: white; border: none; border-radius: 4px; font-size: 16px; cursor: pointer; }
+button:hover { background: #c73652; }
+#message { margin-top: 1rem; text-align: center; font-weight: bold; }

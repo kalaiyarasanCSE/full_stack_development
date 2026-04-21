@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<!-- Task 1: Student Registration & Data Storage | Aim: Register student details and store in DB -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Registration</title>
+  <link rel="stylesheet" href="vtu26102_task_1_style.css" />
+</head>
+<body>
+  <div class="container">
+    <h2>Student Registration Form</h2>
+    <form id="regForm">
+      <input type="text" id="name" placeholder="Full Name" required />
+      <input type="email" id="email" placeholder="Email" required />
+      <input type="text" id="usn" placeholder="USN" required />
+      <input type="text" id="branch" placeholder="Branch" required />
+      <input type="number" id="semester" placeholder="Semester" min="1" max="8" required />
+      <button type="submit">Register</button>
+    </form>
+    <div id="message"></div>
+  </div>
+  <script src="vtu26102_task_1_script.js"></script>
+</body>
+</html>

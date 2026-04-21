@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<!-- Task 2: Data Retrieval & Sorting Dashboard | Aim: Display and sort student data from DB -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Data Dashboard</title>
+  <link rel="stylesheet" href="vtu26102_task_2_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Student Data Dashboard</h2>
+    <div class="controls">
+      <select id="sortField">
+        <option value="name">Sort by Name</option>
+        <option value="semester">Sort by Semester</option>
+        <option value="branch">Sort by Branch</option>
+      </select>
+      <select id="sortOrder">
+        <option value="ASC">Ascending</option>
+        <option value="DESC">Descending</option>
+      </select>
+      <button onclick="loadData()">Apply</button>
+    </div>
+    <table id="dataTable">
+      <thead><tr><th>USN</th><th>Name</th><th>Branch</th><th>Semester</th><th>Email</th></tr></thead>
+      <tbody id="tableBody"></tbody>
+    </table>
+  </div>
+  <script src="vtu26102_task_2_script.js"></script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<!-- Task 3: Login System with Validation | Aim: Authenticate users with form validation -->
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>Login System</title>
+  <link rel="stylesheet" href="vtu26102_task_3_style.css"/>
+</head>
+<body>
+  <div class="container">
+    <h2>Login</h2>
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <input type="email" id="email" placeholder="Email" required/>
+        <span class="error" id="emailErr"></span>
+      </div>
+      <div class="field">
+        <input type="password" id="password" placeholder="Password" required minlength="6"/>
+        <span class="error" id="passErr"></span>
+      </div>
+      <button type="submit">Login</button>
+    </form>
+    <div id="message"></div>
+  </div>
+  <script src="vtu26102_task_3_script.js"></script>
+</body>
+</html>
